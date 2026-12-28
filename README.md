@@ -18,7 +18,7 @@ The project uses ABAP reports, database tables, internal tables, modular program
 - **Payment Status Update:** Update invoice payment status from Open to Paid with validation.
 - **Invoice Details Popup:** Double-click an invoice in the ALV report to view its detailed information.
 
-  ## Application Screenshots
+## Application Screenshots
 
 ### 1. Invoice ALV Report
 Displays invoice records with vendor grouping, sorting, subtotals, and overdue identification.
