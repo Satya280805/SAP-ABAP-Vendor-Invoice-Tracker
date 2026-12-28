@@ -23,27 +23,27 @@ The project uses ABAP reports, database tables, internal tables, modular program
 ### 1. Invoice ALV Report
 Displays invoice records with vendor grouping, sorting, subtotals, and overdue identification.
 
-![Invoice ALV Report](screenshots/01-invoice-alv-report.png)
+![Invoice ALV Report](Screenshots/01-invoice-alv-report.png)
 
 ### 2. Invoice Details Popup
 Displays detailed information when an invoice is double-clicked.
 
-![Invoice Details](screenshots/02-invoice-details-popup.png)
+![Invoice Details](Screenshots/02-invoice-details-popup.png)
 
 ### 3. Payment Status Update
 Demonstrates updating an invoice from Open to Paid.
 
-![Payment Update](screenshots/03-payment-status-update.png)
+![Payment Update](Screenshots/03-payment-status-update.png)
 
 ### 4. Already Paid Validation
 Prevents an invoice from being processed again when it is already paid.
 
-![Already Paid Validation](screenshots/04-already-paid-validation.png)
+![Already Paid Validation](Screenshots/04-already-paid-validation.png)
 
 ### 5. Invoice Not Found
 Demonstrates validation when an invoice number does not exist.
 
-![Invoice Not Found](screenshots/05-invoice-not-found.png)
+![Invoice Not Found](Screenshots/05-invoice-not-found.png)
 
 ## SAP Objects
 
