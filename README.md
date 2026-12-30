@@ -69,6 +69,10 @@ Displays the financial summary, GST calculation, terms and conditions, and invoi
 
 ![Invoice Lower Section](Screenshots/07-invoice-lower-section.png)
 
+### 8. Vendor Summary Report
+
+![Vendor Summary Report](Screenshots/08-vendor-summary-report.png)
+
 ## SAP Objects
 
 | Object | Name | Purpose |
