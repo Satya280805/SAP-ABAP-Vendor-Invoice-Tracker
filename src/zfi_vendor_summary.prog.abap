@@ -23,23 +23,25 @@ DATA: gt_summary  TYPE TABLE OF ty_summary,
       gs_fieldcat TYPE slis_fieldcat_alv,
       gs_layout   TYPE slis_layout_alv.
 
+FIELD-SYMBOLS <fs_invoice> TYPE zfi_invoice.
+
 START-OF-SELECTION.
 
   SELECT * FROM zfi_invoice INTO TABLE gt_invoice.
 
-  LOOP AT gt_invoice INTO gs_invoice.
+  LOOP AT gt_invoice ASSIGNING <fs_invoice>.
 
     CLEAR gs_summary.
 
     READ TABLE gt_summary INTO gs_summary
-      WITH KEY vendor_no = gs_invoice-vendor_no.
+      WITH KEY vendor_no = <fs_invoice>-vendor_no.
 
     IF sy-subrc <> 0.
 
       CLEAR gs_summary.
 
-      gs_summary-vendor_no = gs_invoice-vendor_no.
-      gs_summary-vendor_name = gs_invoice-vendor_name.
+      gs_summary-vendor_no = <fs_invoice>-vendor_no.
+      gs_summary-vendor_name = <fs_invoice>-vendor_name.
 
       APPEND gs_summary TO gt_summary.
 
@@ -51,22 +53,22 @@ START-OF-SELECTION.
     gs_summary-total_invoices = gs_summary-total_invoices + 1.
 
     gs_summary-total_amount =
-      gs_summary-total_amount + gs_invoice-amount.
+      gs_summary-total_amount + <fs_invoice>-amount.
 
-    IF gs_invoice-status = 'P'.
+    IF <fs_invoice>-status = 'P'.
 
       gs_summary-paid_amount =
-        gs_summary-paid_amount + gs_invoice-amount.
+        gs_summary-paid_amount + <fs_invoice>-amount.
 
     ELSEIF gs_invoice-status = 'O'.
 
       gs_summary-outstanding =
-        gs_summary-outstanding + gs_invoice-amount.
+        gs_summary-outstanding + <fs_invoice>-amount.
 
-      IF gs_invoice-due_date < sy-datum.
+      IF <fs_invoice>-due_date < sy-datum.
 
         gs_summary-overdue_amount =
-          gs_summary-overdue_amount + gs_invoice-amount.
+          gs_summary-overdue_amount + <fs_invoice>-amount.
 
       ENDIF.
 
@@ -78,7 +80,7 @@ START-OF-SELECTION.
                    paid_amount
                    outstanding
                    overdue_amount
-      WHERE vendor_no = gs_invoice-vendor_no.
+      WHERE vendor_no = <fs_invoice>-vendor_no.
 
   ENDLOOP.
 
