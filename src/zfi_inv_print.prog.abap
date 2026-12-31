@@ -18,7 +18,23 @@ DATA : gs_invoice TYPE zfi_invoice,
 
 START-OF-SELECTION.
 
-  SELECT SINGLE * FROM zfi_invoice INTO gs_invoice WHERE inv_no = p_inv_no.
+*  SELECT SINGLE * FROM zfi_invoice INTO gs_invoice WHERE inv_no = p_inv_no.
+
+CALL FUNCTION 'ZFM_GET_INVOICE'
+  EXPORTING
+    iv_inv_no               = p_inv_no
+ IMPORTING
+   ES_INVOICE              = gs_invoice
+ EXCEPTIONS
+   INVOICE_NOT_FOUND       = 1
+   OTHERS                  = 2
+          .
+IF sy-subrc <> 0.
+* Implement suitable error handling here
+  MESSAGE 'Invoice not found' TYPE 'I'.
+  RETURN.
+ENDIF.
+
 
 
   IF sy-subrc <> 0.

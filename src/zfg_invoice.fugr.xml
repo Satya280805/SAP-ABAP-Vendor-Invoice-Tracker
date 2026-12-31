@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_FUGR" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <AREAT>Vendor Invoice Management Functions</AREAT>
+   <INCLUDES>
+    <SOBJ_NAME>LZFG_INVOICETOP</SOBJ_NAME>
+    <SOBJ_NAME>SAPLZFG_INVOICE</SOBJ_NAME>
+   </INCLUDES>
+   <FUNCTIONS>
+    <item>
+     <FUNCNAME>ZFM_GET_INVOICE</FUNCNAME>
+     <SHORT_TEXT>Fetch Vendor Invoice Details</SHORT_TEXT>
+     <IMPORT>
+      <RSIMP>
+       <PARAMETER>IV_INV_NO</PARAMETER>
+       <REFERENCE>X</REFERENCE>
+       <TYP>ZFI_INVOICE-INV_NO</TYP>
+      </RSIMP>
+     </IMPORT>
+     <EXPORT>
+      <RSEXP>
+       <PARAMETER>ES_INVOICE</PARAMETER>
+       <REFERENCE>X</REFERENCE>
+       <TYP>ZFI_INVOICE</TYP>
+      </RSEXP>
+     </EXPORT>
+     <EXCEPTION>
+      <RSEXC>
+       <EXCEPTION>INVOICE_NOT_FOUND</EXCEPTION>
+      </RSEXC>
+     </EXCEPTION>
+     <DOCUMENTATION>
+      <RSFDO>
+       <PARAMETER>IV_INV_NO</PARAMETER>
+       <KIND>P</KIND>
+       <STEXT>Invoice number</STEXT>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>ES_INVOICE</PARAMETER>
+       <KIND>P</KIND>
+       <STEXT>Details of vendor invoice</STEXT>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>INVOICE_NOT_FOUND</PARAMETER>
+       <KIND>X</KIND>
+      </RSFDO>
+     </DOCUMENTATION>
+    </item>
+   </FUNCTIONS>
+  </asx:values>
+ </asx:abap>
+</abapGit>
