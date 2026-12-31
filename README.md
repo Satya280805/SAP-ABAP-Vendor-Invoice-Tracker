@@ -10,20 +10,44 @@ The project uses ABAP reports, custom database tables, internal tables, modular 
 
 ## Features Implemented
 
+### 1. Invoice Management
 - **Invoice Data Loading:** Load invoice records into a custom SAP database table.
-- **Invoice Management Report:** Display invoice records using ALV Grid Display.
-- **Vendor-wise Grouping:** Organize invoices by vendor.
+- **Invoice Management Report:** Display invoice records using interactive ALV Grid Display.
+- **Vendor-wise Grouping:** Organize invoice records by vendor.
 - **Sorting and Subtotals:** Sort invoice records and display vendor-wise amount subtotals.
 - **Overdue Identification:** Identify unpaid invoices past their due dates and calculate overdue days.
 - **Payment Status Update:** Update invoice payment status from Open to Paid with validation.
 - **Invoice Details Popup:** Double-click an invoice in the ALV report to view its detailed information.
+
+### 2. Vendor Summary Report
+- **Vendor-wise Invoice Summary:** Generate a consolidated summary of invoices for each vendor.
+- **Invoice Count:** Calculate the total number of invoices associated with each vendor.
+- **Total Invoice Amount:** Calculate the overall invoice amount vendor-wise.
+- **Paid Amount Calculation:** Calculate the total amount of paid invoices.
+- **Outstanding Amount Calculation:** Calculate the amount remaining unpaid.
+- **Overdue Amount Calculation:** Identify and calculate outstanding amounts associated with overdue invoices.
+- **ALV Grid Display:** Present vendor-wise financial summaries through an interactive ALV report.
+- **Automatic Column Optimization:** Adjust column widths and apply a zebra layout for improved readability.
+
+### 3. Smart Form Invoice Generation
 - **Smart Form Invoice Generation:** Generate printable vendor invoices using SAP Smart Forms.
-- **Company Branding:** Display company logo and company information in the invoice header.
+- **Company Branding:** Display the company logo and company information in the invoice header.
 - **Dynamic Invoice Details:** Populate invoice information dynamically from the SAP database.
 - **Financial Summary:** Display invoice amount, calculated GST and total amount.
 - **GST Calculation:** Calculate GST at an assumed rate of 18% during invoice generation.
+- **Payment Status Display:** Display invoice payment status as Open or Paid.
 - **Terms and Conditions:** Include invoice-related terms and conditions.
 - **Professional Footer:** Display company-related closing information in the generated invoice.
+
+### 4. Reusable Function Modules
+- **Function Group Creation:** Created a dedicated function group `ZFG_INVOICE` to organize invoice-related function modules.
+- **Invoice Retrieval Function Module:** Developed `ZFM_GET_INVOICE` to retrieve invoice details using an invoice number.
+- **Import Parameters:** Accept invoice numbers through reusable function module input parameters.
+- **Export Parameters:** Return complete invoice records through export parameters.
+- **Exception Handling:** Handle invalid invoice numbers using the custom exception `INVOICE_NOT_FOUND`.
+- **Database Retrieval:** Retrieve invoice information using `SELECT SINGLE` from the custom invoice table.
+- **Function Module Integration:** Integrated `ZFM_GET_INVOICE` into the Smart Form driver report `ZFI_INV_PRINT`, reducing the need for repeated database lookup logic.
+- **Function Module Testing:** Tested successful invoice retrieval and invalid invoice scenarios.
 
 ## Application Screenshots
 
@@ -71,7 +95,21 @@ Displays the financial summary, GST calculation, terms and conditions, and invoi
 
 ### 8. Vendor Summary Report
 
+Displays vendor-wise invoice counts, total amounts, paid amounts, outstanding amounts, and overdue amounts using ALV Grid Display.
+
 ![Vendor Summary Report](Screenshots/08-vendor-summary-report.png)
+
+### 9. Successful Function Module Execution
+
+Demonstrates successful execution of ZFM_GET_INVOICE using a valid invoice number and retrieval of complete invoice details.
+
+![Successful Invoice Retrieval](Screenshots/09-successful-invoice-retrieval.png)
+
+### 10. Invalid Invoice Validation
+
+Demonstrates exception handling through INVOICE_NOT_FOUND when a non-existing invoice number is provided.
+
+![Invalid Invoice Validation](Screenshots/10-invalid-invoice-validation.png)
 
 ## SAP Objects
 
