@@ -49,6 +49,12 @@ The project uses ABAP reports, custom database tables, internal tables, modular 
 - **Function Module Integration:** Integrated `ZFM_GET_INVOICE` into the Smart Form driver report `ZFI_INV_PRINT`, reducing the need for repeated database lookup logic.
 - **Function Module Testing:** Tested successful invoice retrieval and invalid invoice scenarios.
 
+### 5. Field Symbols
+- **Field Symbol Declaration:** Implemented field symbols using `FIELD-SYMBOLS`.
+- **Dynamic Internal Table Processing:** Used `LOOP AT ... ASSIGNING` to access invoice records directly.
+- **Efficient Data Access:** Reduced unnecessary copying of internal table rows into work areas.
+- **Project Integration:** Applied field symbols in `ZFI_VENDOR_SUMMARY` for vendor-wise invoice calculations.
+
 ## Application Screenshots
 
 ### 1. Invoice ALV Report
@@ -110,6 +116,18 @@ Demonstrates successful execution of ZFM_GET_INVOICE using a valid invoice numbe
 Demonstrates exception handling through INVOICE_NOT_FOUND when a non-existing invoice number is provided.
 
 ![Invalid Invoice Validation](Screenshots/10-invalid-invoice-validation.png)
+
+### 11. Field Symbols Implementation
+
+Demonstrates the use of field symbols and dynamic internal table processing in the Vendor Summary Report.
+
+![Invalid Invoice Validation](Screenshots/11-field-symbol-vendor-summary.png)
+
+### 12. Invoice Function Module Source Code
+
+Displays the reusable ZFM_GET_INVOICE function module, including database retrieval and exception handling.
+
+![Invalid Invoice Validation](Screenshots/12-invoice-function-module-source.png)
 
 ## SAP Objects
 
