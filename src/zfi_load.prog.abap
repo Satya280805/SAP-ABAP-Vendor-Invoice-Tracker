@@ -101,34 +101,34 @@ DO 50 TIMES.
 
   CASE lv_vendor_index.
 
-    WHEN 0.
+    WHEN 1.
       gs_invoice-vendor_no = 'V0001'.
       gs_invoice-vendor_name = 'ABC Traders'.
-    WHEN 1.
+    WHEN 2.
       gs_invoice-vendor_no = 'V0002'.
       gs_invoice-vendor_name = 'XYZ Solutions'.
-    WHEN 2.
+    WHEN 3.
       gs_invoice-vendor_no = 'V0003'.
       gs_invoice-vendor_name = 'Global Tech'.
-    WHEN 3.
+    WHEN 4.
       gs_invoice-vendor_no = 'V0004'.
       gs_invoice-vendor_name = 'Smart Systems'.
-    WHEN 4.
+    WHEN 5.
       gs_invoice-vendor_no = 'V0005'.
       gs_invoice-vendor_name = 'Prime Industries'.
-    WHEN 5.
+    WHEN 6.
       gs_invoice-vendor_no = 'V0006'.
       gs_invoice-vendor_name = 'NextGen Services'.
-    WHEN 6.
+    WHEN 7.
       gs_invoice-vendor_no = 'V0007'.
       gs_invoice-vendor_name = 'Apex Solutions'.
-    WHEN 7.
+    WHEN 8.
       gs_invoice-vendor_no = 'V0008'.
       gs_invoice-vendor_name = 'Bright Technologies'.
-    WHEN 8.
+    WHEN 9.
       gs_invoice-vendor_no = 'V0009'.
       gs_invoice-vendor_name = 'Vertex Enterprises'.
-    WHEN 9.
+    WHEN 0.
       gs_invoice-vendor_no = 'V0010'.
       gs_invoice-vendor_name = 'Skyline Systems'.
 

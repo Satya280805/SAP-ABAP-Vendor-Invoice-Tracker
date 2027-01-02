@@ -131,6 +131,27 @@ Implemented functionalities:
 
 This demonstrates the practical use of field symbols in processing internal tables.
 
+### 6. Data References
+
+**Report Name:** `ZFI_DATA_REF`
+
+Implemented Data References and dynamic data object creation to understand dynamic memory handling and data access in SAP ABAP.
+
+Implemented functionalities:
+
+- **Typed Data References:** Declared references using `TYPE REF TO`.
+- **Reference Assignment:** Used `GET REFERENCE OF` to reference existing data objects.
+- **Dereferencing:** Accessed and modified data using the `->*` operator.
+- **Reference Validation:** Used `IS BOUND` to check reference assignment.
+- **Dynamic Data Creation:** Created data objects dynamically using `CREATE DATA`.
+- **Generic Data References:** Implemented `TYPE REF TO data`.
+- **Dynamic Structure Creation:** Created invoice structures dynamically using `CREATE DATA ... LIKE`.
+- **Field Symbol Integration:** Used `ASSIGN` to access dynamically created structures.
+- **Database Integration:** Retrieved invoice records directly into dynamically created data objects.
+- **Invoice Validation:** Implemented validation for invalid invoice numbers.
+
+This implementation demonstrates dynamic data handling through Data References and their integration with invoice management processes.
+
 ---
 
 ## Application Screenshots
@@ -208,6 +229,12 @@ Demonstrates the use of field symbols and dynamic internal table processing in t
 Displays the reusable `ZFM_GET_INVOICE` Function Module, including database retrieval and exception handling.
 
 ![Invalid Invoice Validation](Screenshots/12-invoice-function-module-source.png)
+
+### 13. Data References Implementation
+
+Demonstrates typed and generic Data References, dynamic invoice structure creation, database retrieval, and Field Symbol integration.
+
+![Data References Implementation](Screenshots/13-data-references-implementation.png)
 
 ---
 

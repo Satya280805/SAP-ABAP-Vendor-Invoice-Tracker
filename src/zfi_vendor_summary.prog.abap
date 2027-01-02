@@ -46,7 +46,7 @@ START-OF-SELECTION.
       APPEND gs_summary TO gt_summary.
 
       READ TABLE gt_summary INTO gs_summary
-        WITH KEY vendor_no = gs_invoice-vendor_no.
+        WITH KEY vendor_no = <fs_invoice>-vendor_no.
 
     ENDIF.
 
@@ -60,7 +60,7 @@ START-OF-SELECTION.
       gs_summary-paid_amount =
         gs_summary-paid_amount + <fs_invoice>-amount.
 
-    ELSEIF gs_invoice-status = 'O'.
+    ELSEIF <fs_invoice>-status = 'O'.
 
       gs_summary-outstanding =
         gs_summary-outstanding + <fs_invoice>-amount.
